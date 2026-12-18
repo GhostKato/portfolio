@@ -23,41 +23,99 @@ import iconsSvgUrl from '/img/icons.svg';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-
 document.addEventListener('DOMContentLoaded', function () {
-    const projects = [
-        {title: "Wallet webservice", image: image1, image2x: image1_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "Green harvest webservice", image: image2, image2x: image2_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-4-html-css/"},
-        {title: "English Exellence website", image: image3, image2x: image3_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "mimino website", image: image4, image2x: image4_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "power pulse webservice", image: image5, image2x: image5_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "chego jewelry website", image: image6, image2x: image6_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "energy flow webservice", image: image7, image2x: image7_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "fruitbox online store", image: image8, image2x: image8_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "vyshyvanka vibes Landing Page", image: image9, image2x: image9_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"},
-        {title: "starlight studio landing page", image: image10, image2x: image10_2x, technologies: "React, JavaScript, Node JS, Git", link: "https://ghostkato.github.io/project-group-3-js/"}
-        
-    ];
+  const projects = [
+    {
+      title: 'Wallet webservice',
+      image: image1,
+      image2x: image1_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'Green harvest webservice',
+      image: image2,
+      image2x: image2_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://green-harvest-nu.vercel.app',
+    },
+    {
+      title: 'English Exellence website',
+      image: image3,
+      image2x: image3_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'mimino website',
+      image: image4,
+      image2x: image4_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'power pulse webservice',
+      image: image5,
+      image2x: image5_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'chego jewelry website',
+      image: image6,
+      image2x: image6_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'energy flow webservice',
+      image: image7,
+      image2x: image7_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'fruitbox online store',
+      image: image8,
+      image2x: image8_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'vyshyvanka vibes Landing Page',
+      image: image9,
+      image2x: image9_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+    {
+      title: 'starlight studio landing page',
+      image: image10,
+      image2x: image10_2x,
+      technologies: 'React, JavaScript, Node JS, Git',
+      link: 'https://portfolio-lyart-seven-79.vercel.app',
+    },
+  ];
 
-    let currentIndex = 0;
-    const projectsPerLoad = 3;
+  let currentIndex = 0;
+  const projectsPerLoad = 3;
 
-    const projectList = document.getElementById('project-list');
-    const loadMoreButton = document.getElementById('load-more');
+  const projectList = document.getElementById('project-list');
+  const loadMoreButton = document.getElementById('load-more');
 
-    function loadProjects() {
-        loadMoreButton.classList.add('loading');
+  function loadProjects() {
+    loadMoreButton.classList.add('loading');
 
-        setTimeout(() => {
-            for (let i = 0; i < projectsPerLoad; i++) {
-                if (currentIndex >= projects.length) {
-                    loadMoreButton.style.display = 'none';
-                    break;
-                }
-                const project = projects[currentIndex];
-                const listItem = document.createElement('li');
-                listItem.classList.add("project-list");
-                listItem.innerHTML = `
+    setTimeout(() => {
+      for (let i = 0; i < projectsPerLoad; i++) {
+        if (currentIndex >= projects.length) {
+          loadMoreButton.style.display = 'none';
+          break;
+        }
+        const project = projects[currentIndex];
+        const listItem = document.createElement('li');
+        listItem.classList.add('project-list');
+        listItem.innerHTML = `
                     <picture data-aos="zoom-in">
                         <source srcset="${project.image2x} 2x, ${project.image} 1x">
                         <img class="project-image" src="${project.image}" alt="${project.title}">
@@ -75,15 +133,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
                     </div>
                 `;
-                projectList.appendChild(listItem);
-                currentIndex++;
-            }
-            loadMoreButton.classList.remove('loading');
-            AOS.refresh();
-        }, 700);
-    }
+        projectList.appendChild(listItem);
+        currentIndex++;
+      }
+      loadMoreButton.classList.remove('loading');
+      AOS.refresh();
+    }, 700);
+  }
 
-    loadMoreButton.addEventListener('click', loadProjects);
+  loadMoreButton.addEventListener('click', loadProjects);
 
-    loadProjects();
+  loadProjects();
 });

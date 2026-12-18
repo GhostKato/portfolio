@@ -111,8 +111,7 @@ switching, an FAQ accordion, and a customer reviews slider.
 
 3. **Testing and Publishing:**
    - Testing features across mobile, tablet, and desktop viewports and browsers.
-   - Publishing to `GitHub Pages` via `Vite` and verifying feedback form
-     submissions and automatic theme switching.
+   - Publishing to `Vercel` via `Vite` and verifying feedback form submissions and automatic theme switching.
 
 ## Advantages of using:
 
@@ -143,7 +142,7 @@ switching, an FAQ accordion, and a customer reviews slider.
 3. **Build Tools & Design:**
    - `Vite` (`vite-plugin-html-inject`, `vite-plugin-svg-sprite`)
    - `Figma`
-   - `Git` & `GitHub Pages`
+   - `Git` & `Vercel`
 
 ---
 
